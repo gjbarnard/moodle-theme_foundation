@@ -52,7 +52,7 @@
         "favi": false
     }
 }}
-{{> partials/head }}
+{{> theme_foundation/partials/head }}
 
 <body {{{ bodyattributes }}}>
     <div id="page-wrapper">
@@ -60,7 +60,7 @@
         {{{ output.standard_top_of_body_html }}}
 
         {{^nonavbar}}
-            {{> partials/navbar-secure}}
+            {{> theme_foundation/partials/navbar-secure}}
         {{/nonavbar}}
 
         <div id="page" class="container-fluid">

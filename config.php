@@ -121,7 +121,7 @@ $THEME->layouts = [
     ],
     'login' => [
         'file' => 'layout.php',
-        'mustache' => 'columns1',
+        'mustache' => 'login',
         'regions' => $empty,
         'options' => ['langmenu' => true],
     ],
@@ -183,7 +183,7 @@ $THEME->layouts = [
     ],
 ];
 
-$THEME->rendererfactory = '\\theme_foundation\\renderer_factory';
+$THEME->rendererfactory = 'theme_overridden_renderer_factory';
 
 $THEME->prescsscallback = 'theme_foundation_pre_scss';
 $THEME->scss = function (theme_config $theme) {

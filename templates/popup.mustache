@@ -38,21 +38,21 @@
         "nonavbar": true
     }
 }}
-{{> partials/head }}
+{{> theme_foundation/partials/head }}
 
 <body {{{ bodyattributes }}}>
     <div id="page-wrapper">
         {{{ output.standard_top_of_body_html }}}
 
         {{^nonavbar}}
-            {{> partials/navbar}}
+            {{> theme_foundation/partials/navbar}}
         {{/nonavbar}}
 
         <div id="page" class="container-fluid">
             <div id="page-content" class="row pb-3">
                 <section id="region-main" class="col-12">
                     {{{ output.course_content_header }}}
-                    {{> partials/alerts}}
+                    {{> theme_foundation/partials/alerts}}
                     {{{ output.main_content }}}
                     {{{ output.activity_navigation }}}
                     {{{ output.course_content_footer }}}

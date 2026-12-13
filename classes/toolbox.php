@@ -90,9 +90,23 @@ class toolbox {
     public const FILEPROPNAMES = 'filepropnames';
 
     /**
+     * @var string File prop remove.
+     */
+    private const FILEPROPREMOVE = 'filepropremove';
+
+    /**
      * @var array File Property Names - using 'theme_foundation_pluginfile' in lib.php as a reference.
      */
     private const FILEPROPERTYNAMES = ['headerbackground', 'loginbackground'];
+
+    /** @var string Added files */
+    public const ADDEDFILES = 'addedfiles';
+
+    /** @var string Removed files */
+    public const REMOVEDFILES = 'removedfiles';
+
+    /** @var string Error  */
+    public const ERROR = 'error';
 
     /**
      * This is a lonely object.
@@ -251,6 +265,12 @@ class toolbox {
         $scss .= '// Import All of Bootstrap' . PHP_EOL;
         $scss .= '@import "' . $path . 'bootstrap";' . PHP_EOL;
         $scss .= '// Import Core moodle CSS' . PHP_EOL;
+        // Design tokens — legacy SCSS variables (used for Bootstrap variable overrides).
+        $scss .= '@import "' . $path . 'design-system-tokens";' . PHP_EOL;
+        // Design tokens — CSS custom properties.
+        $scss .= '@import "../../../../lib/bundles/design-system/scss/tokens/_index_css_vars";' . PHP_EOL;
+        // Design system component styles.
+        $scss .= '@import "../../../../lib/bundles/design-system/js/components/_index.legacy";' . PHP_EOL;
         $scss .= '@import "' . $path . 'moodle";' . PHP_EOL;
 
         return $scss;
@@ -323,20 +343,6 @@ class toolbox {
     }
 
     /**
-     * Return an instance of the mustache class.
-     *
-     * @since 2.9
-     *
-     * @return Mustache_Engine
-     */
-    public function get_mustache() {
-        global $PAGE;
-        $renderer = $PAGE->get_renderer('theme_foundation', 'mustache');
-
-        return $renderer->getmustache();
-    }
-
-    /**
      * Add the settings to the theme.
      */
     public function add_settings() {
@@ -382,7 +388,7 @@ class toolbox {
 
             // Information.
             $settingspages['information'][self::SETTINGPAGE]->add(
-                new \theme_foundation\admin_setting_information('theme_foundation/themeinformation', '', '', 500)
+                new \theme_foundation\admin_setting_information('theme_foundation/themeinformation', '', '', 503)
             );
 
             // Support.md.
@@ -644,7 +650,7 @@ class toolbox {
             $name = 'theme_foundation/propertyfiles';
             $title = get_string('propertyfiles', 'theme_foundation');
             $description = get_string('propertyfilesdesc', 'theme_foundation');
-            $setting = new \theme_foundation\admin_setting_configstoredfiles(
+            $setting = new admin_setting_configstoredfiles(
                 $name,
                 $title,
                 $description,
@@ -659,7 +665,7 @@ class toolbox {
             $setting = new \admin_setting_heading($name, $heading, '');
             $page->add($setting);
 
-            $fileputpropssetting = new \theme_foundation\admin_setting_configstoredfile_putprops(
+            $fileputpropssetting = new admin_setting_configstoredfile_putprops(
                 'theme_foundation/fileputprops',
                 get_string('putpropertiesfilename', 'theme_foundation'),
                 get_string('putpropertiesfiledesc', 'theme_foundation'),
@@ -1589,7 +1595,7 @@ class toolbox {
      * Get properties.
      *
      * @param string $pluginfrankenstyle Plugin frankenstyle.
-     * @param bool $encodefiles.
+     * @param bool $encodefiles Return the file properties too.
      *
      * @return array Properties.
      */
@@ -1604,7 +1610,7 @@ class toolbox {
                 // Remove any number to get a common string.
                 $title = get_string(preg_replace('/[0-9]+/', '', $fileprop), $pluginfrankenstyle);
                 $description = $title;
-                $setting = new \theme_foundation\admin_setting_configstoredfiles(
+                $setting = new admin_setting_configstoredfiles(
                     $name,
                     $title,
                     $description,
@@ -1753,12 +1759,13 @@ class toolbox {
      */
     private static function put_prop_file_preprocess($pluginfrankenstyle, $key, &$props, &$filestoreport, &$fileschanged) {
         if (!empty($props[$key])) {
-            if ($props[$key][0] == '{') { // Is a JSON encoded file(s).
+            // Is a JSON encoded file(s).
+            if ($props[$key][0] == '{') {
                 $name = $pluginfrankenstyle . '/' . $key;
                 // Remove any number to get a common string.
                 $title = get_string(preg_replace('/[0-9]+/', '', $key), $pluginfrankenstyle);
                 $description = $title;
-                $setting = new \theme_foundation\admin_setting_configstoredfiles(
+                $setting = new admin_setting_configstoredfiles(
                     $name,
                     $title,
                     $description,
@@ -1766,8 +1773,8 @@ class toolbox {
                     null
                 );
                 $changed = $setting->base64decode($props[$key]);
-                if (!empty($changed[\theme_foundation\admin_setting_configstoredfiles::REMOVEDFILES])) {
-                    foreach ($changed[\theme_foundation\admin_setting_configstoredfiles::REMOVEDFILES] as $removedfilename) {
+                if (!empty($changed[self::REMOVEDFILES])) {
+                    foreach ($changed[self::REMOVEDFILES] as $removedfilename) {
                         $fileschanged .= get_string(
                             'propertyfileremoved',
                             $pluginfrankenstyle,
@@ -1775,8 +1782,8 @@ class toolbox {
                         ) . PHP_EOL;
                     }
                 }
-                if (!empty($changed[\theme_foundation\admin_setting_configstoredfiles::ADDEDFILES])) {
-                    foreach ($changed[\theme_foundation\admin_setting_configstoredfiles::ADDEDFILES] as $addedfilename) {
+                if (!empty($changed[self::ADDEDFILES])) {
+                    foreach ($changed[self::ADDEDFILES] as $addedfilename) {
                         $fileschanged .= get_string(
                             'propertyfileadded',
                             $pluginfrankenstyle,
@@ -1784,8 +1791,8 @@ class toolbox {
                         ) . PHP_EOL;
                     }
                 }
-                if (!empty($changed[\theme_foundation\admin_setting_configstoredfiles::ERROR])) {
-                    $filestoreport .= $changed[\theme_foundation\admin_setting_configstoredfiles::ERROR] . PHP_EOL;
+                if (!empty($changed[self::ERROR])) {
+                    $filestoreport .= $changed[self::ERROR] . PHP_EOL;
                 }
             } else {
                 $filestoreport .= '\'' . $key . '\' ' . get_string('putpropertiesvalue', $pluginfrankenstyle) . ' \'' .

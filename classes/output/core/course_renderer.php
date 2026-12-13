@@ -39,16 +39,6 @@ use core\url;
  */
 class course_renderer extends \core_course_renderer {
     /**
-     * Return an instance of the mustache class.
-     *
-     * @return Mustache_Engine
-     */
-    protected function get_mustache() {
-        $toolbox = \theme_foundation\toolbox::get_instance();
-        return $toolbox->get_mustache();
-    }
-
-    /**
      * Returns HTML to display course name.
      *
      * @param coursecat_helper $chelper

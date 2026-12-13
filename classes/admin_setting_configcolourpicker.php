@@ -43,7 +43,7 @@ class admin_setting_configcolourpicker extends \admin_setting_configcolourpicker
      * @param string $visiblename
      * @param string $description
      * @param string $defaultsetting
-     * @param string/array $defaultcolour default colour in hex or
+     * @param string/?array $defaultcolour default colour in hex or
      *                     Array('colour' => '#ffaabb', 'selector' => 'body', 'element' => 'backgroundColor').
      * @param string $classname if not null then will be a string with a class name to create a hidden element to use.
      * @param array $previewconfig Array('selector'=>'.some .css .selector','style'=>'backgroundColor');

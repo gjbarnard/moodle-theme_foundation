@@ -69,9 +69,9 @@ class custom_menu extends custom_menu_item {
     /**
      * Adds the custom menu items to this or another menu.
      *
-     * @param string $definition The menu items definition in syntax required by {@link convert_text_to_menu_nodes()}.
-     * @param string $currentlanguage The current language code, null disables multilang support.
-     * @param string $menu Other menu to add to (optional).
+     * @param string $definition The menu items definition in syntax required by 'convert_text_to_menu_nodes()'.
+     * @param ?string $currentlanguage The current language code, null disables multilang support.
+     * @param ?custom_menu_item $menu Other menu to add to (optional).
      */
     public function add_custom_menu_items($definition = '', ?string $currentlanguage = null, ?custom_menu_item $menu = null) {
         if (!empty($definition)) {

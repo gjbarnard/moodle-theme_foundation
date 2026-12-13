@@ -52,7 +52,7 @@
         "hasregionmainsettingsmenu": false
     }
 }}
-{{> partials/head }}
+{{> theme_foundation/partials/head }}
 
 <body {{{ bodyattributes }}}>
 
@@ -61,13 +61,13 @@
     {{{ output.standard_top_of_body_html }}}
 
     {{^nonavbar}}
-        {{> partials/navbar}}
+        {{> theme_foundation/partials/navbar}}
     {{/nonavbar}}
 
     <div id="page" class="container-fluid">
         {{{ output.full_header }}}
 
-        {{> partials/alerts}}
+        {{> theme_foundation/partials/alerts}}
 
         <div id="page-content" class="row pb-sm-3">
             <div id="region-main-box" class="col-12">
@@ -86,9 +86,9 @@
                         <div class="region_main_settings_menu_proxy"></div>
                     {{/hasregionmainsettingsmenu}}
                     {{{ output.course_content_header }}}
-                    {{> partials/carousel}}
-                    {{> partials/pblocks}}
-                    {{> partials/hblocks}}
+                    {{> theme_foundation/partials/carousel}}
+                    {{> theme_foundation/partials/pblocks}}
+                    {{> theme_foundation/partials/hblocks}}
                     {{#headercontent}}
                         {{> core/activity_header }}
                     {{/headercontent}}
@@ -101,7 +101,7 @@
                     {{/overflow}}
                     {{{ output.main_content }}}
                     {{{ output.activity_navigation }}}
-                    {{> partials/ceblocks}}
+                    {{> theme_foundation/partials/ceblocks}}
                     {{{ output.course_content_footer }}}
                 </section>
                 {{#haspreblocks}}
@@ -113,11 +113,11 @@
         </div>
     </div>
 
-    {{> partials/drawerblocks}}
+    {{> theme_foundation/partials/drawerblocks}}
 
     {{{ output.standard_after_main_region_html }}}
     {{^nofooter}}
-        {{> partials/footer }}
+        {{> theme_foundation/partials/footer }}
     {{/nofooter}}
 </div>
 

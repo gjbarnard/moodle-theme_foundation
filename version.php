@@ -27,12 +27,12 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version = 2025060802;
-$plugin->requires = 2025041400.00; // 5.0 (Build: 20250414).
-$plugin->supported = [500, 500];
+$plugin->version = 2026102100;
+$plugin->requires = 2026100500.00; // 5.3 (Build: 20261005.  phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+$plugin->supported = [503, 503];
 $plugin->component = 'theme_foundation';
-$plugin->maturity = MATURITY_STABLE;
-$plugin->release = '500.1.0';
+$plugin->maturity = MATURITY_RC;
+$plugin->release = '503.0.1';
 $plugin->dependencies = [
-    'theme_boost' => 2025041400,
+    'theme_boost' => 2026100500,
 ];

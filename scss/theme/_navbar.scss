@@ -7,6 +7,15 @@
         height: 50px;
     }
 
+    .nav-item {
+        color: var(--bs-nav-link-color);
+
+        #colourmode-menu-toggle::after,
+        .icon {
+            color: var(--bs-nav-link-color);
+        }
+    }
+
     .nav-link {
         line-height: 1;
     }

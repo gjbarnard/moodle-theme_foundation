@@ -3,5 +3,35 @@ body.loginbackground {
     &.pagelayout-login #page {
         background: transparent;
         background-image: none;
+
+        #region-main-box {
+            background-color: rgba(var(--bs-body-bg-rgb), 0.75);
+        }
+    }
+}
+
+.pagelayout-login {
+    #region-main-box {
+        margin-top: 5rem;
+
+        #region-main {
+            background-color: transparent;
+        }
+
+        .login-container {
+            .login-form {
+                .login-input-wrapper {
+                    .login-input-icon {
+                        color: rgba(var(--bs-secondary-color-rgb), 0.75);
+                    }
+                    .form-control {
+                        background-color: rgba(var(--bs-light-rgb), 0.75) !important;
+                    }
+                }
+            }
+            .login-separator {
+                color: rgba(var(--bs-dark-rgb), 0.75);
+            }
+        }
     }
 }

@@ -37,6 +37,7 @@ use core\output\pix_icon;
 use core\output\pix_icon_fontawesome;
 use core\url;
 use navigation_node;
+use theme_boost\colour_mode;
 use stdClass;
 
 /**
@@ -386,7 +387,9 @@ trait core_renderer_toolbox {
      * Output all the blocks in a particular region.
      *
      * @param string $region the name of a region on this page.
+     * @param boolean $editing Are we editing?
      * @param boolean $fakeblocksonly Output fake block only.
+     *
      * @return string the HTML to be output.
      */
     public function add_block_button($region, $editing, $fakeblocksonly = false) {
@@ -501,7 +504,8 @@ trait core_renderer_toolbox {
             $currentrequiredrow = 1;
 
             foreach ($blockcontents as $bc) {
-                if (!$editing) { // Using CSS when editing.
+                // Using CSS when editing.
+                if (!$editing) {
                     $currentblockcount++;
                     if ($currentblockcount > ($currentrequiredrow * $blocksperrow)) {
                         // Tripping point.
@@ -780,7 +784,7 @@ trait core_renderer_toolbox {
         try {
             /* We call this to generate a file not found exception if there is no template.
                We don't want to call export_for_template if there is no template. */
-            \theme_foundation\output\core\output\mustache_template_finder::get_template_filepath($templatename);
+            \core\output\mustache_template_finder::get_template_filepath($templatename);
 
             if ($element instanceof \templatable) {
                 $elementcontext = $element->export_for_template($this);
@@ -907,7 +911,7 @@ trait core_renderer_toolbox {
         }
 
         // Get some navigation opts.
-        $opts = \user_get_user_navigation_info($user, $this->page, ['avatarsize' => 30]);
+        $opts = \core\user::get_user_navigation_info($user, $this->page, ['avatarsize' => 30]);
 
         $toolbox = \theme_foundation\toolbox::get_instance();
         $navbardisplay = $toolbox->navbardisplaysettings();
@@ -1252,7 +1256,7 @@ trait core_renderer_toolbox {
      *
      * @return string Markup if any.
      */
-    public function navbar() {
+    public function navbar(): string {
         $output = '';
         $navbaritems = $this->page->navbar->get_items();
         if (!empty($navbaritems)) {
@@ -1304,5 +1308,32 @@ trait core_renderer_toolbox {
             $item->hideicon = true;
         }
         return parent::render_navigation_node($item);
+    }
+
+    /**
+     * Renders the login form.
+     *
+     * @param \core_auth\output\login $form The renderable.
+     * @return string
+     */
+    public function render_login(\core_auth\output\login $form) {
+        $context = $form->export_for_template($this);
+
+        $toolbox = \theme_foundation\toolbox::get_instance();
+        $featuresmodule = $toolbox->get_module('features');
+        if (!empty($featuresmodule)) {
+            $featuresmodule->export_alerts($context, $toolbox);
+        }
+
+        return $this->render_from_template('core/loginform', $context);
+    }
+
+    /**
+     * Returns the navbar menu for switching between the light and dark colour modes.
+     *
+     * @return string HTML for the colour mode menu, or an empty string.
+     */
+    public function colour_mode_menu(): string {
+        return colour_mode::render_menu($this);
     }
 }

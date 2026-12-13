@@ -37,7 +37,7 @@
         "nonavbar": false
     }
 }}
-{{> partials/head }}
+{{> theme_foundation/partials/head }}
 
 <body {{{ bodyattributes }}}>
 
@@ -46,7 +46,7 @@
     {{{ output.standard_top_of_body_html }}}
 
     {{^nonavbar}}
-        {{> partials/navbar}}
+        {{> theme_foundation/partials/navbar}}
     {{/nonavbar}}
 
     <div id="page" class="container-fluid">
@@ -54,7 +54,7 @@
             <div id="region-main-box" class="col-12">
                 <section id="region-main">
                     {{{ output.course_content_header }}}
-                    {{> partials/alerts}}
+                    {{> theme_foundation/partials/alerts}}
                     {{{ output.main_content }}}
                     {{{ output.activity_navigation }}}
                     {{{ output.course_content_footer }}}
@@ -64,7 +64,7 @@
     </div>
     {{{ output.standard_after_main_region_html }}}
     {{^nofooter}}
-        {{> partials/footer }}
+        {{> theme_foundation/partials/footer }}
     {{/nofooter}}
 </div>
 

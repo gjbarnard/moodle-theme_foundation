@@ -46,7 +46,7 @@
     }
 }}
 <nav class="fixed-{{navbarposition}} navbar navbar-{{navbarstyle}} bg-primary fg-primary navbar-expand-md moodle-has-zindex" aria-label="{{#str}}sitemenubar, admin{{/str}}">
-    {{> partials/navbardrawerblocks}}
+    {{> theme_foundation/partials/navbardrawerblocks}}
 
     {{^ltiauth}}
     <a href="{{{ config.wwwroot }}}"
@@ -120,6 +120,11 @@
         <li class="nav-item navbar-plugin-output">
             {{{ output.navbar_plugin_output }}}
         </li>
+        {{# output.colour_mode_menu }}
+        <li class="nav-item navbarcolourmode">
+            {{{ . }}}
+        </li>
+        {{/ output.colour_mode_menu }}
         {{#navbareditswitch}}
         <li class="nav-item nav-editswitch">
             {{{ navbareditswitch }}}

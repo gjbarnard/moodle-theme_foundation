@@ -151,6 +151,7 @@ class features_module extends \theme_foundation\module_basement implements \temp
                     'course' => get_string('course'),
                     'mydashboard' => get_string('myhome'),
                     'frontpage' => get_string('frontpage', 'admin'),
+                    'login' => get_string('login', 'admin'),
                 ];
                 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
                 $settingspages['features'][\theme_foundation\toolbox::SETTINGPAGE]->add($setting);
@@ -368,13 +369,14 @@ class features_module extends \theme_foundation\module_basement implements \temp
      * @param array $data The template data array.
      * @param toolbox $toolbox The theme's toolbox instance.
      */
-    protected function export_alerts(&$data, $toolbox) {
+    public function export_alerts(&$data, $toolbox) {
         $numberofalerts = $toolbox->get_setting('numberofalerts', 'foundation'); // Stick to ours or could be confusing!
         if ($numberofalerts > 0) {
             global $PAGE;
             $alertsenabled = [];
             for ($alertnum = 1; $alertnum <= $numberofalerts; $alertnum++) {
-                if ($toolbox->get_setting('enablealert' . $alertnum, 'foundation')) { // Stick to ours or could be confusing!
+                // Stick to ours or could be confusing!
+                if ($toolbox->get_setting('enablealert' . $alertnum, 'foundation')) {
                     $alertpage = $toolbox->get_setting('alertpage' . $alertnum, 'foundation');
                     switch ($alertpage) {
                         case 'all':
@@ -415,7 +417,8 @@ class features_module extends \theme_foundation\module_basement implements \temp
             global $PAGE;
             $brandsenabled = [];
             for ($brandnum = 1; $brandnum <= $numberofbrands; $brandnum++) {
-                if ($toolbox->get_setting('enablebrand' . $brandnum, 'foundation')) { // Stick to ours or could be confusing!
+                // Stick to ours or could be confusing!
+                if ($toolbox->get_setting('enablebrand' . $brandnum, 'foundation')) {
                     $brandsenabled[] = $brandnum; // Alert to be shown on the page.
                 }
             }

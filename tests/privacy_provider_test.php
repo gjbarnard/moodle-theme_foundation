@@ -24,6 +24,7 @@
  */
 
 namespace theme_foundation;
+
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\writer;
 use theme_foundation\privacy\provider;

@@ -1,6 +1,10 @@
 Version Information
 ===================
 
+Version 503.0.1 - 13/12/2026
+----------------------------
+1. Initial release candidate for Moodle 5.3.
+
 Version 500.1.0 - 28/09/2026
 ----------------------------
 1. Fix 'Exception - Class "mod_quiz_renderer" not found in Quiz' - #38.

@@ -1,3 +1,13 @@
-.alert-warning a.btn-secondary {
-    color: color-yiq($secondary);
+.alert-dismissible {
+    .close {
+        position: absolute;
+        right: 0.75rem;
+        top: 0.75rem;
+    }
+}
+
+.alert-warning {
+    a.btn-secondary {
+        color: color-yiq($secondary);
+    }
 }

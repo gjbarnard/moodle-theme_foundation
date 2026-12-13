@@ -32,5 +32,4 @@ namespace theme_foundation\output;
  */
 class core_renderer_maintenance extends \core_renderer_maintenance {
     use core_renderer_toolbox;
-    use mustache_engine;
 }

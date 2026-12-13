@@ -205,7 +205,7 @@ $string['loginbackgroundopacitydesc'] = 'Login background opacity for the login 
 $string['syntaxhighlightheading'] = 'Syntax highlighting settings';
 $string['syntaxhighlightheadingdesc'] = 'Set the syntax highlighting settings.';
 $string['syntaxhighlightremoved'] = 'Syntax highlighting removed';
-$string['syntaxhighlightremoveddesc'] = 'The syntax highlighting functionality has been removed.  Please use the \'<a href="https://moodle.org/plugins/filter_synhi" target="_blank">SynHi</a>\' filter instead.';
+$string['syntaxhighlightremoveddesc'] = 'The syntax highlighting functionality has been removed.  Please use the \'<a href="https://github.com/gjbarnard/moodle-filter_synhi" target="_blank">SynHi on GitHub</a>\' filter instead.';
 
 // Carousels.
 $string['frontpagecarouselheading'] = 'Frontpage carousel';
@@ -420,6 +420,10 @@ $string['propertiesexportfilestoofilehelp'] = 'After exporting, download the gen
 $string['propertiesexportfilestoofilesuccess'] = 'Properties with files as a JSON file exported as {$a}.';
 $string['propertiesexportfilestoofilefail'] = 'Maximum properties with files as a JSON file reached.  Please delete one or more.';
 $string['propertiesreturn'] = 'Return';
+$string['propertiestablecollapse'] = 'Show / hide<br>properties';
+$string['propertiestablecollapsehelp'] = 'Show / hide the properties table.';
+$string['propertiestablecollapsehide'] = 'Hide<br>properties';
+$string['propertiestablecollapsehidehelp'] = 'Hide the properties table.';
 $string['propertyfileadded'] = 'File \'{$a->filename}\' added to setting \'{$a->settingname}\'.';
 $string['propertyfileremoved'] = 'File \'{$a->filename}\' removed from setting \'{$a->settingname}\'.';
 $string['propertyfiles'] = 'Property files';
